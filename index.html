@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phiếu Học Tập: Tế Bào Thần Kinh & Synapse</title>
+    <style>
+        /* ====================
+           I. CẤU HÌNH GIAO DIỆN (CSS)
+           ==================== */
+        :root {
+            --primary-blue: #0B3C5D; /* Xanh đậm - Chủ đạo */
+            --accent-gold: #FFD700;  /* Vàng - Điểm nhấn */
+            --accent-pink: #C2185B;  /* Hồng đậm - Nổi bật */
+            --success-green: #2e7d32;
+            --error-red: #d32f2f;
+            --bg-light: #f5f7fa;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+            --radius: 12px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            overflow: hidden;
+            border-top: 8px solid var(--accent-gold);
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin: 10px 0 0;
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* Student Info Section (NEW) */
+        .student-info-section {
+            background: #e3f2fd;
+            padding: 20px;
+            border-bottom: 1px solid #bbdefb;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-group label {
+            font-weight: bold;
+            color: var(--primary-blue);
+            white-space: nowrap;
+        }
+        
+        .input-group input {
+            padding: 8px 12px;
+            border: 2px solid var(--primary-blue);
+            border-radius: 6px;
+            font-size: 1rem;
+            width: 220px;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 5px rgba(194, 24, 91, 0.3);
+        }
+
+        /* Section Titles */
+        .section-title {
+            background-color: var(--white);
+            color: var(--primary-blue);
+            padding: 20px 20px 10px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-bottom: 2px solid var(--accent-gold);
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background-color: var(--accent-pink);
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        /* Question Blocks */
+        .question-block {
+            background: var(--white);
+            margin: 20px;
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--radius);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .question-block:hover {
+            border-color: var(--primary-blue);
+            box-shadow: var(--shadow);
+        }
+
+        .q-label {
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+            display: block;
+            color: var(--primary-blue);
+        }
+
+        /* Inputs & Controls */
+        select, input[type="text"].answer-input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            background-color: #f9f9f9;
+        }
+
+        select:focus, input.answer-input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            background-color: #fff;
+            box-shadow: 0 0 0 3px rgba(11, 60, 93, 0.1);
+        }
+
+        /* Radio & Checkbox Styling */
+        .options-group label {
+            display: block;
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: background 0.2s;
+        }
+
+        .options-group label:hover {
+            background: #e9ecef;
+        }
+
+        .options-group input {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        /* Tables for Matching */
+        .match-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .match-table th, .match-table td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        .match-table th {
+            background-color: var(--primary-blue);
+            color: white;
+            font-weight: 500;
+        }
+
+        /* Diagram Container */
+        .diagram-container {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #fff;
+            border: 1px dashed #ccc;
+            border-radius: 8px;
+        }
+
+        /* Feedback Styles (Correct/Incorrect) */
+        .correct-answer {
+            border-color: var(--success-green) !important;
+            background-color: #f1f8e9 !important;
+        }
+
+        .incorrect-answer {
+            border-color: var(--accent-pink) !important;
+            background-color: #fce4ec !important;
+        }
+
+        .feedback-msg {
+            display: none;
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            background: rgba(255,255,255,0.8);
+        }
+
+        .correct-answer .feedback-msg {
+            display: block;
+            color: var(--success-green);
+            font-weight: bold;
+        }
+        .correct-answer .feedback-msg::before { content: "✔ Chính xác! "; }
+
+        .incorrect-answer .feedback-msg {
+            display: block;
+            color: var(--accent-pink);
+            font-weight: bold;
+        }
+        .incorrect-answer .feedback-msg::before { content: "✘ Chưa đúng. "; }
+
+        .explanation {
+            display: none;
+            margin-top: 5px;
+            font-size: 0.9rem;
+            color: var(--primary-blue);
+            font-style: italic;
+        }
+        .incorrect-answer .explanation, .correct-answer .explanation {
+            display: block;
+        }
+
+        /* Button Area */
+        .action-area {
+            text-align: center;
+            padding: 40px;
+            background: #eee;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0 10px;
+        }
+
+        .btn-submit {
+            background-color: var(--accent-pink);
+            color: white;
+            box-shadow: 0 5px 0 #880e4f;
+        }
+        
+        .btn-reset {
+            background-color: var(--primary-blue);
+            color: white;
+            box-shadow: 0 5px 0 #06263d;
+        }
+
+        .btn:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        /* Result Popup/Area */
+        #result-box {
+            display: none;
+            margin: 20px;
+            padding: 20px;
+            border: 3px solid var(--accent-gold);
+            border-radius: 12px;
+            background-color: #fffde7;
+            text-align: center;
+            animation: fadeIn 0.5s;
+        }
+
+        #final-score {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: var(--accent-pink);
+            margin: 10px 0;
+        }
+        
+        #student-result-info {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #555;
+            font-weight: bold;
+        }
+
+        #teacher-comment {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .diagram-container svg { width: 100%; height: auto; }
+            .btn { width: 100%; margin: 10px 0; }
+            .input-group { width: 100%; }
+            .input-group input { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Phiếu Học Tập Sinh Học 11</h1>
+        <p>Chủ đề: Tế Bào Thần Kinh – Xung Thần Kinh – Synapse</p>
+    </header>
+
+    <!-- THÔNG TIN HỌC SINH -->
+    <div class="student-info-section">
+        <div class="input-group">
+            <label for="studentName">Họ và Tên:</label>
+            <input type="text" id="studentName" placeholder="Nhập họ và tên...">
+        </div>
+        <div class="input-group">
+            <label for="studentClass">Lớp:</label>
+            <input type="text" id="studentClass" placeholder="VD: 11B2...">
+        </div>
+    </div>
+
+    <form id="worksheetForm">
+
+        <!-- DẠNG 1: KÉO THẢ (DROPDOWN) -->
+        <div class="section-title">PHẦN 1: CẤU TẠO NEURON (2.0 Điểm)</div>
+        <div class="question-block" id="block-q1">
+            <span class="q-label">Quan sát sơ đồ dưới đây và chọn tên bộ phận tương ứng với các vị trí đánh số:</span>
+            
+            <!-- SVG Diagram -->
+            <div class="diagram-container">
+                <svg viewBox="0 0 600 200" width="100%" height="200">
+                    <!-- Sợi trục -->
+                    <rect x="150" y="95" width="350" height="10" fill="#999" />
+                    
+                    <!-- Bao myelin -->
+                    <rect x="180" y="85" width="40" height="30" rx="5" fill="#FFD700" stroke="#0B3C5D" stroke-width="2"/>
+                    <text x="200" y="70" text-anchor="middle" fill="#C2185B" font-weight="bold" font-size="20">3</text>
+
+                    <rect x="240" y="85" width="40" height="30" rx="5" fill="#FFD700" stroke="#0B3C5D" stroke-width="2"/>
+                    
+                    <!-- Eo Ranvier (khoảng giữa) -->
+                    <line x1="230" y1="80" x2="230" y2="120" stroke="#C2185B" stroke-width="2"/>
+                    <text x="230" y="140" text-anchor="middle" fill="#C2185B" font-weight="bold" font-size="20">4</text>
+
+                    <!-- Thân -->
+                    <circle cx="100" cy="100" r="40" fill="#0B3C5D" />
+                    <text x="100" y="105" text-anchor="middle" fill="white" font-weight="bold" font-size="20">1</text>
+                    
+                    <!-- Sợi nhánh -->
+                    <path d="M65 85 L30 50 M65 115 L30 150 M100 60 L100 20" stroke="#0B3C5D" stroke-width="3" fill="none"/>
+                    <text x="30" y="40" text-anchor="middle" fill="#C2185B" font-weight="bold" font-size="20">2</text>
+
+                    <!-- Cúc Synapse -->
+                    <circle cx="500" cy="100" r="15" fill="#C2185B" />
+                    <text x="500" y="105" text-anchor="middle" fill="white" font-weight="bold" font-size="14">5</text>
+                </svg>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                <div>
+                    <label>Vị trí số 1:</label>
+                    <select class="q1-select" data-key="than">
+                        <option value="">-- Chọn --</option>
+                        <option value="soitruc">Sợi trục</option>
+                        <option value="than">Thân neuron</option>
+                        <option value="bao">Bao Myelin</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Vị trí số 2:</label>
+                    <select class="q1-select" data-key="soinhanh">
+                        <option value="">-- Chọn --</option>
+                        <option value="eo">Eo Ranvier</option>
+                        <option value="soinhanh">Sợi nhánh</option>
+                        <option value="cuc">Cúc Synapse</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Vị trí số 3:</label>
+                    <select class="q1-select" data-key="bao">
+                        <option value="">-- Chọn --</option>
+                        <option value="bao">Bao Myelin</option>
+                        <option value="than">Thân neuron</option>
+                        <option value="soitruc">Sợi trục</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Vị trí số 4:</label>
+                    <select class="q1-select" data-key="eo">
+                        <option value="">-- Chọn --</option>
+                        <option value="soinhanh">Sợi nhánh</option>
+                        <option value="cuc">Cúc Synapse</option>
+                        <option value="eo">Eo Ranvier</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Vị trí số 5:</label>
+                    <select class="q1-select" data-key="cuc">
+                        <option value="">-- Chọn --</option>
+                        <option value="cuc">Cúc Synapse</option>
+                        <option value="soitruc">Sợi trục</option>
+                        <option value="bao">Bao Myelin</option>
+                    </select>
+                </div>
+            </div>
+            <div class="feedback-msg"></div>
+            <div class="explanation">Đáp án: 1-Thân neuron, 2-Sợi nhánh, 3-Bao Myelin, 4-Eo Ranvier, 5-Cúc Synapse.</div>
+        </div>
+
+        <!-- DẠNG 2: NỐI (2.0 Điểm) -->
+        <div class="section-title">PHẦN 2: GHÉP NỐI KIẾN THỨC (2.0 Điểm)</div>
+        <div class="question-block" id="block-q2">
+            <span class="q-label">Ghép khái niệm ở Cột A tương ứng với đặc điểm ở Cột B:</span>
+            <table class="match-table">
+                <thead>
+                    <tr>
+                        <th width="30%">Cột A</th>
+                        <th>Cột B (Chọn đáp án)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1. Điện thế nghỉ</td>
+                        <td>
+                            <select class="q2-match" data-key="B">
+                                <option value="">...</option>
+                                <option value="A">Lan truyền tin theo cách "nhảy cóc".</option>
+                                <option value="B">Chênh lệch điện thế hai bên màng khi tế bào nghỉ ngơi (trong âm, ngoài dương).</option>
+                                <option value="C">Biến đổi nhanh chóng của điện thế màng khi bị kích thích.</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2. Điện thế hoạt động</td>
+                        <td>
+                            <select class="q2-match" data-key="C">
+                                <option value="">...</option>
+                                <option value="A">Lan truyền tin theo cách "nhảy cóc".</option>
+                                <option value="B">Chênh lệch điện thế hai bên màng khi tế bào nghỉ ngơi.</option>
+                                <option value="C">Gồm 3 giai đoạn: Mất phân cực - Đảo cực - Tái phân cực.</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>3. Sợi có bao Myelin</td>
+                        <td>
+                            <select class="q2-match" data-key="A">
+                                <option value="">...</option>
+                                <option value="A">Tốc độ lan truyền xung thần kinh nhanh hơn.</option>
+                                <option value="B">Tốc độ lan truyền xung thần kinh rất chậm.</option>
+                                <option value="C">Không tiêu tốn năng lượng ATP.</option>
+                            </select>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="feedback-msg"></div>
+            <div class="explanation">Gợi ý: Điện thế nghỉ (Trong âm/Ngoài dương); Điện thế hoạt động (Có 3 giai đoạn); Có bao Myelin (Truyền tin nhanh).</div>
+        </div>
+
+        <!-- DẠNG 3: TRẮC NGHIỆM (3.0 Điểm) -->
+        <div class="section-title">PHẦN 3: TRẮC NGHIỆM (3.0 Điểm)</div>
+        
+        <div class="question-block q3-item" data-key="C">
+            <span class="q-label">Câu 1: Quá trình truyền tin qua synapse hóa học diễn ra theo chiều nào?</span>
+            <div class="options-group">
+                <label><input type="radio" name="mcq1" value="A"> Khe synapse → Màng trước → Màng sau.</label>
+                <label><input type="radio" name="mcq1" value="B"> Màng sau → Khe synapse → Màng trước.</label>
+                <label><input type="radio" name="mcq1" value="C"> Màng trước → Khe synapse → Màng sau.</label>
+                <label><input type="radio" name="mcq1" value="D"> Hai chiều tùy thuộc vào loại xung thần kinh.</label>
+            </div>
+            <div class="feedback-msg"></div>
+            <div class="explanation">Giải thích: Tin truyền 1 chiều từ chùy synapse (màng trước) giải phóng chất trung gian qua khe đến thụ thể màng sau.</div>
+        </div>
+
+        <div class="question-block q3-item" data-key="B">
+            <span class="q-label">Câu 2: Ion nào đóng vai trò chính gây ra giai đoạn đảo cực trong điện thế hoạt động?</span>
+            <div class="options-group">
+                <label><input type="radio" name="mcq2" value="A"> K+ đi từ trong ra ngoài.</label>
+                <label><input type="radio" name="mcq2" value="B"> Na+ đi từ ngoài vào trong.</label>
+                <label><input type="radio" name="mcq2" value="C"> Na+ đi từ trong ra ngoài.</label>
+                <label><input type="radio" name="mcq2" value="D"> Ca2+ đi vào trong tế bào.</label>
+            </div>
+            <div class="feedback-msg"></div>
+            <div class="explanation">Giải thích: Cổng Na+ mở, Na+ ùa vào làm bên trong tích điện dương (Đảo cực).</div>
+        </div>
+
+        <div class="question-block q3-item" data-key="D">
+            <span class="q-label">Câu 3: Bơm Na-K có vai trò gì?</span>
+            <div class="options-group">
+                <label><input type="radio" name="mcq3" value="A"> Vận chuyển Na+ vào trong và K+ ra ngoài thụ động.</label>
+                <label><input type="radio" name="mcq3" value="B"> Tạo ra điện thế hoạt động.</label>
+                <label><input type="radio" name="mcq3" value="C"> Phân giải chất trung gian hóa học.</label>
+                <label><input type="radio" name="mcq3" value="D"> Duy trì điện thế nghỉ (chuyển 3 Na+ ra, 2 K+ vào).</label>
+            </div>
+            <div class="feedback-msg"></div>
+            <div class="explanation">Giải thích: Bơm Na-K tiêu tốn ATP để duy trì nồng độ ion chênh lệch, tạo điện thế nghỉ.</div>
+        </div>
+
+        <!-- DẠNG 4: ĐÚNG / SAI (1.5 Điểm) -->
+        <div class="section-title">PHẦN 4: ĐÚNG HAY SAI? (1.5 Điểm)</div>
+        <div class="question-block" id="block-q4">
+            <span class="q-label">Đánh dấu vào cột tương ứng:</span>
+            <table class="match-table">
+                <thead>
+                    <tr>
+                        <th>Phát biểu</th>
+                        <th width="10%" style="text-align:center;">Đúng</th>
+                        <th width="10%" style="text-align:center;">Sai</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="tf-row" data-answer="true">
+                        <td>1. Xung thần kinh lan truyền trên sợi trục có bao myelin theo cách nhảy cóc qua các eo Ranvier.</td>
+                        <td style="text-align:center;"><input type="radio" name="tf1" value="true"></td>
+                        <td style="text-align:center;"><input type="radio" name="tf1" value="false"></td>
+                    </tr>
+                    <tr class="tf-row" data-answer="false">
+                        <td>2. Tại điện thế nghỉ, cổng K+ đóng hoàn toàn không cho K+ đi ra ngoài.</td>
+                        <td style="text-align:center;"><input type="radio" name="tf2" value="true"></td>
+                        <td style="text-align:center;"><input type="radio" name="tf2" value="false"></td>
+                    </tr>
+                    <tr class="tf-row" data-answer="true">
+                        <td>3. Enzyme Acetylcholinesterase có chức năng phân giải Acetylcholine để màng sau trở về trạng thái nghỉ.</td>
+                        <td style="text-align:center;"><input type="radio" name="tf3" value="true"></td>
+                        <td style="text-align:center;"><input type="radio" name="tf3" value="false"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="feedback-msg"></div>
+            <div class="explanation">Giải thích: 1-Đúng; 2-Sai (Cổng K+ mở hé để K+ rò rỉ ra ngoài); 3-Đúng.</div>
+        </div>
+
+        <!-- DẠNG 5: VẬN DỤNG (1.5 Điểm) -->
+        <div class="section-title">PHẦN 5: VẬN DỤNG (1.5 Điểm)</div>
+        <div class="question-block" id="block-q5">
+            <span class="q-label">Tại sao thuốc tê (chứa Novocain hoặc Lidocain) khi tiêm vào xung quanh dây thần kinh lại làm mất cảm giác đau tạm thời? (Trả lời ngắn gọn)</span>
+            <textarea id="essay-answer" class="answer-input" rows="3" placeholder="Nhập câu trả lời của bạn..."></textarea>
+            <div class="feedback-msg"></div>
+            <div class="explanation">
+                <strong>Đáp án tham khảo:</strong> Thuốc tê ngăn chặn cổng Na+ mở, làm Na+ không thể đi vào trong tế bào. Do đó, điện thế hoạt động (xung thần kinh) không hình thành và không lan truyền về não bộ được, nên ta không thấy đau.
+                <br><em>(Từ khóa chấm điểm: "Cổng Na+", "ngăn cản", "không hình thành", "xung thần kinh")</em>
+            </div>
+        </div>
+
+    </form>
+
+    <!-- KẾT QUẢ -->
+    <div id="result-box">
+        <h2>KẾT QUẢ BÀI LÀM</h2>
+        <div id="student-result-info"></div>
+        <div id="final-score">0/10</div>
+        <div id="correct-count">Số câu đúng: 0</div>
+        <div id="teacher-comment"></div>
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="action-area">
+        <button class="btn btn-submit" onclick="submitQuiz()">👉 CHẤM ĐIỂM</button>
+        <button class="btn btn-reset" onclick="resetQuiz()">🔄 LÀM LẠI</button>
+    </div>
+
+</div>
+
+<script>
+    function submitQuiz() {
+        let rawScore = 0;
+        let maxRawScore = 0;
+        let totalCorrectQuestions = 0;
+
+        // --- LẤY THÔNG TIN HỌC SINH ---
+        const studentName = document.getElementById('studentName').value.trim() || "Bạn Học Sinh";
+        const studentClass = document.getElementById('studentClass').value.trim() || "Chưa nhập lớp";
+
+        // --- CHẤM PHẦN 1: CẤU TẠO (5 ý nhỏ) ---
+        // Mỗi ý 1 điểm raw
+        const q1Selects = document.querySelectorAll('.q1-select');
+        let p1Correct = true;
+        q1Selects.forEach(sel => {
+            maxRawScore++;
+            if(sel.value === sel.dataset.key) {
+                rawScore++;
+            } else {
+                p1Correct = false;
+            }
+        });
+        showFeedback('block-q1', p1Correct);
+
+        // --- CHẤM PHẦN 2: NỐI (3 ý nhỏ) ---
+        const q2Selects = document.querySelectorAll('.q2-match');
+        let p2Correct = true;
+        q2Selects.forEach(sel => {
+            maxRawScore++;
+            if(sel.value === sel.dataset.key) {
+                rawScore++;
+            } else {
+                p2Correct = false;
+            }
+        });
+        showFeedback('block-q2', p2Correct);
+
+        // --- CHẤM PHẦN 3: TRẮC NGHIỆM (3 câu) ---
+        // Mỗi câu tính là 2 điểm raw để cân bằng trọng số
+        const q3Items = document.querySelectorAll('.q3-item');
+        q3Items.forEach(item => {
+            maxRawScore += 2; 
+            const userPick = item.querySelector('input:checked');
+            const correctKey = item.dataset.key;
+            let isCorrect = false;
+
+            if(userPick && userPick.value === correctKey) {
+                rawScore += 2;
+                isCorrect = true;
+                totalCorrectQuestions++;
+            }
+            
+            // Xử lý giao diện từng câu trắc nghiệm
+            item.classList.remove('correct-answer', 'incorrect-answer');
+            if(isCorrect) item.classList.add('correct-answer');
+            else item.classList.add('incorrect-answer');
+        });
+
+        // --- CHẤM PHẦN 4: ĐÚNG SAI (3 ý) ---
+        const tfRows = document.querySelectorAll('.tf-row');
+        let p4CorrectAll = true;
+        tfRows.forEach(row => {
+            maxRawScore++;
+            const userVal = row.querySelector('input:checked');
+            const trueVal = row.dataset.answer;
+            
+            if(userVal && userVal.value === trueVal) {
+                rawScore++;
+                row.style.backgroundColor = "#e8f5e9"; // Xanh nhạt
+            } else {
+                p4CorrectAll = false;
+                row.style.backgroundColor = "#ffebee"; // Đỏ nhạt
+            }
+        });
+        showFeedback('block-q4', p4CorrectAll);
+
+        // --- CHẤM PHẦN 5: TỰ LUẬN (Keyword) ---
+        // Trọng số cao: 4 điểm raw
+        maxRawScore += 4;
+        const essayText = document.getElementById('essay-answer').value.toLowerCase();
+        const keywords = ["cổng na+", "kênh na+", "ngăn cản", "ức chế", "không hình thành", "lan truyền", "xung thần kinh"];
+        
+        let keywordCount = 0;
+        keywords.forEach(word => {
+            if(essayText.includes(word)) keywordCount++;
+        });
+
+        let p5IsCorrect = false;
+        if(keywordCount >= 2) { // Cần ít nhất 2 từ khóa
+            rawScore += 4;
+            p5IsCorrect = true;
+            totalCorrectQuestions++;
+        } else if (keywordCount === 1) {
+             rawScore += 2; // Khuyến khích
+        }
+        showFeedback('block-q5', p5IsCorrect);
+
+
+        // --- TÍNH TOÁN TỔNG KẾT ---
+        // Quy đổi ra thang 10
+        let finalScore = (rawScore / maxRawScore) * 10;
+        finalScore = Math.round(finalScore * 10) / 10; // Làm tròn 1 chữ số
+
+        // Hiển thị kết quả
+        const resultBox = document.getElementById('result-box');
+        const scoreDiv = document.getElementById('final-score');
+        const studentInfoDiv = document.getElementById('student-result-info');
+        const commentDiv = document.getElementById('teacher-comment');
+        
+        resultBox.style.display = 'block';
+        studentInfoDiv.innerHTML = `Học sinh: ${studentName} - Lớp: ${studentClass}`;
+        scoreDiv.innerHTML = finalScore + "/10";
+        
+        // Nhận xét
+        if(finalScore >= 9) {
+            commentDiv.innerHTML = "🌟 Xuất sắc! Em nắm kiến thức rất vững.";
+            commentDiv.style.color = "var(--success-green)";
+        } else if (finalScore >= 7) {
+            commentDiv.innerHTML = "👍 Tốt! Em đã hiểu bài, hãy cố gắng thêm chút nữa.";
+            commentDiv.style.color = "var(--primary-blue)";
+        } else if (finalScore >= 5) {
+            commentDiv.innerHTML = "⚡ Cần luyện thêm! Hãy xem lại phần giải thích bên dưới.";
+            commentDiv.style.color = "#FF9800";
+        } else {
+            commentDiv.innerHTML = "❗ Xem lại bài nhé! Em đang hổng kiến thức cơ bản.";
+            commentDiv.style.color = "var(--error-red)";
+        }
+
+        // Scroll xuống kết quả
+        resultBox.scrollIntoView({behavior: "smooth"});
+    }
+
+    // Hàm hiển thị phản hồi cho từng block
+    function showFeedback(elementId, isCorrect) {
+        const el = document.getElementById(elementId);
+        el.classList.remove('correct-answer', 'incorrect-answer');
+        if(isCorrect) {
+            el.classList.add('correct-answer');
+        } else {
+            el.classList.add('incorrect-answer');
+        }
+    }
+
+    function resetQuiz() {
+        if(confirm("Bạn có chắc muốn làm lại từ đầu?")) {
+            document.getElementById("worksheetForm").reset();
+            document.getElementById("studentName").value = "";
+            document.getElementById("studentClass").value = "";
+            
+            // Xóa style đúng sai
+            const blocks = document.querySelectorAll('.question-block');
+            blocks.forEach(b => {
+                b.classList.remove('correct-answer', 'incorrect-answer');
+            });
+            
+            const rows = document.querySelectorAll('.tf-row');
+            rows.forEach(r => r.style.backgroundColor = "transparent");
+
+            // Ẩn kết quả
+            document.getElementById('result-box').style.display = 'none';
+            
+            // Scroll lên đầu
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+    }
+</script>
+
+</body>
+</html>
